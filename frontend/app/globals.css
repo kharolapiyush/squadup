@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* ---- SquadUp colour palette ----
+   Light-theme values live on :root, dark-theme values replace them when the
+   visitor's OS is set to dark mode. Components only use the Tailwind classes
+   below (bg-page, bg-card, text-ink ...), so they adapt automatically. */
+:root {
+  --page: #f2f3ed;
+  --card: #ffffff;
+  --ink: #14221b;
+  --muted: #5d6b63;
+  --line: #e0e3d9;
+  --chip: #e4f6ec; /* soft mint badge background */
+  --chip-ink: #087f5b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a120e;
+    --card: #14221b;
+    --ink: #eef3ef;
+    --muted: #9fb0a5;
+    --line: #243529;
+    --chip: #17372a;
+    --chip-ink: #6ee7b7;
+  }
+}
+
+/* Tailwind v4: every --color-* variable becomes a utility class
+   (e.g. --color-forest -> bg-forest, text-forest, border-forest). */
+@theme inline {
+  --color-forest: #0e1c16; /* navbar + footer (same in both themes) */
+  --color-primary: #087f5b; /* main green: buttons, progress bars */
+  --color-mint: #6ee7b7; /* accent green */
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-chip-ink: var(--chip-ink);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
